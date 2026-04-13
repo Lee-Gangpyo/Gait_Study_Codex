@@ -1,0 +1,118 @@
+:root {
+  --bg: #f2f6fb;
+  --card: #ffffff;
+  --ink: #102a43;
+  --accent: #2f80ed;
+  --line: #d8e1eb;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Noto Sans KR", system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  background: #0f3a66;
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.topbar h1 { font-size: 1.15rem; margin: 0; }
+.lang-controls button {
+  border: 1px solid rgba(255,255,255,.4);
+  color: white;
+  background: transparent;
+  padding: 6px 10px;
+  border-radius: 8px;
+  margin-left: 6px;
+  cursor: pointer;
+}
+.lang-controls button.active {
+  background: white;
+  color: #0f3a66;
+}
+
+main {
+  max-width: 1200px;
+  margin: 20px auto;
+  padding: 0 16px 24px;
+  display: grid;
+  gap: 16px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.viewer-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.playback-controls { display: flex; align-items: center; gap: 8px; }
+.playback-controls button {
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.grid4 {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(280px, 1fr));
+  gap: 12px;
+}
+.panel {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px;
+  background: #fcfeff;
+}
+.panel h3 { margin: 0 0 6px; font-size: .95rem; }
+canvas {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #f7fbff, #edf3f9);
+}
+
+.scrubber {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 10px;
+  align-items: center;
+}
+
+.modules {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 10px;
+}
+.modules article {
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  padding: 10px;
+}
+
+@media (max-width: 760px) {
+  .grid4 { grid-template-columns: 1fr; }
+}

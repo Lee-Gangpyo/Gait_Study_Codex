@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gait Biomechanics Learning Hub</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1 id="title">보행 생체역학 학습 허브</h1>
+    <div class="lang-controls" role="group" aria-label="Language selector">
+      <button id="btn-ko" class="active">한국어</button>
+      <button id="btn-en">English</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro card">
+      <h2 data-i18n="introTitle">초등학생도 이해하는 보행 이야기</h2>
+      <p data-i18n="introBody">
+        우리는 걷을 때 몸의 여러 관절과 근육이 리듬을 맞추며 움직여요. 이 앱은
+        쉬운 설명으로 시작해서 전문가 수준까지 단계적으로 확장할 수 있게 설계됐어요.
+      </p>
+    </section>
+
+    <section class="viewer card">
+      <div class="viewer-head">
+        <h2 data-i18n="viewerTitle">보행 주기 4화면 보기</h2>
+        <div class="playback-controls">
+          <button id="playPauseBtn" data-i18n="play">재생</button>
+          <label for="speed" data-i18n="speed">속도</label>
+          <input id="speed" type="range" min="0.5" max="2" step="0.1" value="1" />
+          <span id="speedValue">1.0x</span>
+        </div>
+      </div>
+
+      <div class="grid4" aria-live="polite">
+        <div class="panel">
+          <h3 data-i18n="sagittal">Sagittal (측면)</h3>
+          <canvas id="view-sagittal" width="360" height="220"></canvas>
+        </div>
+        <div class="panel">
+          <h3 data-i18n="frontal">Frontal (정면)</h3>
+          <canvas id="view-frontal" width="360" height="220"></canvas>
+        </div>
+        <div class="panel">
+          <h3 data-i18n="axial">Axial (축면/위에서)</h3>
+          <canvas id="view-axial" width="360" height="220"></canvas>
+        </div>
+        <div class="panel">
+          <h3 data-i18n="threeD">3D View</h3>
+          <canvas id="view-3d" width="360" height="220"></canvas>
+        </div>
+      </div>
+
+      <div class="scrubber">
+        <label for="phase" data-i18n="phase">보행 주기</label>
+        <input id="phase" type="range" min="0" max="100" value="0" />
+        <span id="phaseLabel">0%</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="elementaryTitle">초등학교 수준 핵심 학습</h2>
+      <ul>
+        <li data-i18n="el1">보행 주기: 발이 땅에 닿는 시기(입각기)와 공중으로 가는 시기(유각기)</li>
+        <li data-i18n="el2">무게중심: 몸이 넘어지지 않도록 균형을 잡는 점</li>
+        <li data-i18n="el3">관절 역할: 엉덩이, 무릎, 발목이 각자 역할을 나눠 걷기 도움</li>
+        <li data-i18n="el4">팔의 흔들림: 다리와 반대로 흔들리며 균형 유지</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="educationTitle">교육 자료 모듈</h2>
+      <div class="modules">
+        <article>
+          <h3 data-i18n="historyTitle">보행분석의 역사</h3>
+          <p data-i18n="historyBody">초기 사진 연속촬영부터 현대 3D 모션캡처까지의 발전 과정을 학습합니다.</p>
+        </article>
+        <article>
+          <h3 data-i18n="theoryTitle">이론의 변천</h3>
+          <p data-i18n="theoryBody">정적 해부학 중심 설명에서 동적 생체역학 및 신경조절 모델로 확장된 배경을 이해합니다.</p>
+        </article>
+        <article>
+          <h3 data-i18n="consensusTitle">최신 컨센서스와 임상 적용</h3>
+          <p data-i18n="consensusBody">정상 보행 범위, 보행속도, 대칭성, 기능적 지표를 환자 평가와 연결합니다.</p>
+        </article>
+        <article>
+          <h3 data-i18n="opensimTitle">OpenSim 프로젝트 활용</h3>
+          <p data-i18n="opensimBody">근골격 모델 기반 시뮬레이션 도구의 목적과 재활 연구에서의 사용 예를 소개합니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="readingTitle">더 읽어보기 (단계별)</h2>
+      <details open>
+        <summary data-i18n="lvlMiddle">중학생 수준</summary>
+        <p data-i18n="lvlMiddleBody">힘, 속도, 가속도의 개념과 보행 시 각 관절의 기본 각도 변화를 배웁니다.</p>
+      </details>
+      <details>
+        <summary data-i18n="lvlHigh">고등학생 수준</summary>
+        <p data-i18n="lvlHighBody">지면반력, 모멘트암, 에너지 효율의 기초를 그래프로 이해합니다.</p>
+      </details>
+      <details>
+        <summary data-i18n="lvlCollege">대학생 수준</summary>
+        <p data-i18n="lvlCollegeBody">운동학·운동역학 분석과 근전도(EMG) 해석의 연결을 학습합니다.</p>
+      </details>
+      <details>
+        <summary data-i18n="lvlExpert">생체역학 전문가 수준</summary>
+        <p data-i18n="lvlExpertBody">역동역학(inverse dynamics), 최적화 기반 근육 추정, 모델 검증 전략을 다룹니다.</p>
+      </details>
+      <details>
+        <summary data-i18n="lvlMedical">물리치료사/재활의학 전문의 수준</summary>
+        <p data-i18n="lvlMedicalBody">환자군별 병적 보행 패턴과 검사-중재-재평가 흐름을 사례 중심으로 구성합니다.</p>
+      </details>
+    </section>
+
+    <section class="card refs">
+      <h2 data-i18n="refsTitle">참고 문헌/프로젝트</h2>
+      <ul>
+        <li>Whittle's Gait Analysis (Google Drive 자료 연계 예정)</li>
+        <li>OpenSim Documentation & Community Examples</li>
+        <li>Clinical Gait Analysis textbooks and review papers</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
